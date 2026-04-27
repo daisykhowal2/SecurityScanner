@@ -1,6 +1,6 @@
 /* ============================================================
    state.js — Centralized Application State
-   Security Scanner
+   Security Scanner — DB-backed history via /api/history
    ============================================================ */
 
 const AppState = (() => {
@@ -19,50 +19,116 @@ const AppState = (() => {
     }
   }
 
+  // ── DB helpers ────────────────────────────────────────────
+
+  function _getEmail() {
+    return _user.email || '';
+  }
+
+  async function _dbSave(entry) {
+    try {
+      const res = await fetch('/api/history', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email:     _getEmail(),
+          tool:      entry.tool,
+          toolName:  entry.toolName,
+          input:     entry.input,
+          summary:   entry.result?.summary || '',
+          result:    entry.result || {},
+          timestamp: entry.timestamp,
+        }),
+      });
+      const data = await res.json();
+      if (data.status === 'success' && data.id) {
+        const local = _history.find(e => e._tmpId === entry._tmpId);
+        if (local) local.id = data.id;
+      }
+    } catch (err) {
+      console.warn('[DB] Save failed:', err);
+    }
+  }
+
+  async function _dbDelete(id) {
+    try {
+      await fetch(`/api/history/${id}?email=${encodeURIComponent(_getEmail())}`, {
+        method: 'DELETE',
+      });
+    } catch (err) {
+      console.warn('[DB] Delete failed:', err);
+    }
+  }
+
+  async function _dbClear() {
+    try {
+      await fetch(`/api/history/clear?email=${encodeURIComponent(_getEmail())}`, {
+        method: 'DELETE',
+      });
+    } catch (err) {
+      console.warn('[DB] Clear failed:', err);
+    }
+  }
+
   // ── Public API ─────────────────────────────────────────────
   return {
 
-    // Subscribe to a state event
     on(event, fn) {
       if (!_listeners[event]) _listeners[event] = [];
       _listeners[event].push(fn);
     },
 
-    // ── History ──────────────────────────────────────────────
-
     getHistory() {
-      return [..._history]; // return copy
+      return [..._history];
+    },
+
+    async loadHistoryFromDB() {
+      const email = _getEmail();
+      if (!email) return;
+      try {
+        const res  = await fetch(`/api/history?email=${encodeURIComponent(email)}`);
+        const data = await res.json();
+        if (data.status === 'success') {
+          _history = data.history.map(r => ({
+            id:        r.id,
+            tool:      r.tool,
+            toolName:  r.tool_name,
+            input:     r.input,
+            result:    r.result || { summary: r.summary, rows: [] },
+            timestamp: r.timestamp,
+          }));
+          _stats.total   = _history.length;
+          _stats.success = _history.length;
+          _emit('history:updated', _history);
+          _emit('stats:updated', { ..._stats });
+        }
+      } catch (err) {
+        console.warn('[DB] Load history failed:', err);
+      }
     },
 
     addHistoryEntry(entry) {
+      entry._tmpId = Date.now() + Math.random();
+      if (!entry.id) entry.id = entry._tmpId;
       _history.unshift(entry);
       _stats.total++;
       _stats.success++;
       _emit('history:updated', _history);
       _emit('stats:updated', { ..._stats });
-
-      // ── Firebase sync (non-blocking) ─────────────────────
-      if (typeof window._addScan === 'function') {
-        window._addScan({
-          tool:      entry.tool,
-          input:     entry.input,
-          summary:   entry.result?.summary || '',
-          timestamp: entry.timestamp,
-        }).catch(err => console.warn('[Firebase] Write failed:', err));
-      }
+      _dbSave(entry);
     },
 
     deleteHistoryEntry(id) {
       _history = _history.filter(e => e.id !== id);
       _emit('history:updated', _history);
+      _dbDelete(id);
     },
 
     clearHistory() {
       _history = [];
       _emit('history:updated', _history);
+      _dbClear();
     },
-
-    // ── Stats ─────────────────────────────────────────────────
 
     getStats() {
       return { ..._stats };
@@ -73,8 +139,6 @@ const AppState = (() => {
       _emit('stats:updated', { ..._stats });
     },
 
-    // ── User ──────────────────────────────────────────────────
-
     getUser() {
       return { ..._user };
     },
@@ -82,9 +146,9 @@ const AppState = (() => {
     setUser(data) {
       _user = { ..._user, ...data };
       _emit('user:updated', _user);
+      // Load this user's history from DB right after login
+      this.loadHistoryFromDB();
     },
-
-    // ── Reset (on logout) ────────────────────────────────────
 
     reset() {
       _history = [];
