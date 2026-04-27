@@ -1,0 +1,394 @@
+/* ============================================================
+   components.css — UI Components (Light SaaS Theme) — FIXED
+   ============================================================ */
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius); font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: var(--transition); white-space: nowrap;
+}
+.btn-primary:hover  { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-accent); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 18px; background: var(--surface-2); color: var(--text-2);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--transition);
+}
+.btn-secondary:hover { background: var(--surface-3); color: var(--text); border-color: var(--border-2); }
+
+.full { width: 100%; justify-content: center; }
+
+/* ── Icon Button — FIXED (was rendering giant SVGs) ──────── */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.btn-icon:hover { background: var(--surface-3); color: var(--text); border-color: var(--border-2); }
+/* Force SVGs inside btn-icon to be tiny */
+.btn-icon svg   { width: 14px !important; height: 14px !important; flex-shrink: 0; }
+.btn-icon .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+/* ── Ghost / danger button ───────────────────────────────── */
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; background: transparent; color: var(--text-2);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 13px; font-weight: 500; cursor: pointer; transition: var(--transition); white-space: nowrap;
+}
+.btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+.btn-ghost.danger { color: var(--red); border-color: var(--red-border); }
+.btn-ghost.danger:hover { background: var(--red-dim); border-color: var(--red); }
+.btn-ghost svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ── Run button ──────────────────────────────────────────── */
+.btn-run {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 20px; background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius); font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: var(--transition); white-space: nowrap; flex-shrink: 0;
+}
+.btn-run:hover    { background: var(--accent-hover); transform: scale(1.02); }
+.btn-run:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn-run svg      { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* ── Download button ─────────────────────────────────────── */
+.btn-download {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 24px; background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius); font-size: 13.5px;
+  font-weight: 600; cursor: pointer; transition: var(--transition);
+}
+.btn-download:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-accent); }
+.btn-download svg   { width: 16px; height: 16px; }
+
+/* ── Copy button ─────────────────────────────────────────── */
+.btn-copy {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; background: var(--surface-2); color: var(--text-2);
+  border: 1px solid var(--border); border-radius: 6px; font-size: 11.5px;
+  font-weight: 500; cursor: pointer; transition: var(--transition);
+}
+.btn-copy:hover { background: var(--surface-3); color: var(--text); }
+.btn-copy svg   { width: 12px; height: 12px; }
+
+/* ── Spinner ─────────────────────────────────────────────── */
+.spinner {
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.3); border-top-color: #fff;
+  border-radius: 50%; display: none; animation: spin .7s linear infinite;
+}
+.spinner.show { display: block; }
+
+/* ── Forms ───────────────────────────────────────────────── */
+.form-group  { display: flex; flex-direction: column; gap: 6px; }
+.form-row    { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-label  { font-size: 12px; font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .4px; }
+
+.form-input {
+  width: 100%; padding: 10px 14px; background: var(--surface);
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  color: var(--text); font-size: 13.5px; transition: var(--transition); outline: none;
+}
+.form-input:focus  { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.form-input::placeholder { color: var(--text-3); }
+.form-input.error  { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-dim); }
+.form-input.has-icon { padding-right: 44px; }
+
+.select-input { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; padding-right: 36px; }
+
+.input-wrap { position: relative; }
+.input-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: var(--text-3); display: flex; align-items: center; }
+.input-icon:hover { color: var(--text-2); }
+.input-icon svg   { width: 16px; height: 16px; }
+
+/* Tool input */
+.tool-input {
+  flex: 1; padding: 10px 14px; background: var(--surface);
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  color: var(--text); font-size: 13.5px; font-family: var(--font-mono);
+  transition: var(--transition); outline: none; min-width: 0;
+}
+.tool-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.tool-input::placeholder { color: var(--text-3); font-family: var(--font-sans); }
+
+/* ── Search Box — FIXED ──────────────────────────────────── */
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; background: var(--surface);
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  flex: 1; min-width: 200px; max-width: 320px; transition: var(--transition);
+}
+.search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+.search-box svg { width: 15px; height: 15px; color: var(--text-3); flex-shrink: 0; }
+.search-box input {
+  border: none; outline: none; background: transparent;
+  color: var(--text); font-size: 13px; width: 100%;
+}
+.search-box input::placeholder { color: var(--text-3); }
+
+/* ── Badges ──────────────────────────────────────────────── */
+.badge {
+  font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 20px; white-space: nowrap;
+}
+.badge.up     { background: var(--green-dim);  color: var(--green);  }
+.badge.down   { background: var(--red-dim);    color: var(--red);    }
+.badge.stable { background: var(--surface-3);  color: var(--text-3); }
+.badge.info   { background: var(--accent-dim); color: var(--accent); }
+
+/* ── Toggle Switch ───────────────────────────────────────── */
+.toggle {
+  width: 42px; height: 24px; background: var(--surface-3);
+  border-radius: 12px; border: 1.5px solid var(--border);
+  position: relative; cursor: pointer; transition: var(--transition); flex-shrink: 0;
+}
+.toggle::after {
+  content: ''; position: absolute; width: 16px; height: 16px;
+  background: var(--text-3); border-radius: 50%; top: 2px; left: 2px; transition: var(--transition);
+}
+.toggle.on { background: var(--accent); border-color: var(--accent-hover); }
+.toggle.on::after { background: #fff; transform: translateX(18px); }
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
+}
+.card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.card-sub   { font-size: 12.5px; color: var(--text-3); margin-top: 2px; }
+.card-body  { padding-top: 12px; }
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px;
+}
+
+/* ── Toast ───────────────────────────────────────────────── */
+#toast-container {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 9999; display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+}
+.toast {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 18px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  min-width: 280px; max-width: 380px; pointer-events: all;
+  animation: slideUp .3s ease both; border-left: 3px solid var(--accent);
+}
+.toast.success { border-left-color: var(--green); }
+.toast.error   { border-left-color: var(--red);   }
+.toast.info    { border-left-color: var(--blue);   }
+.toast.warn    { border-left-color: var(--yellow); }
+.toast-icon svg { width: 18px; height: 18px; flex-shrink: 0; }
+.toast.success .toast-icon { color: var(--green); }
+.toast.error   .toast-icon { color: var(--red);   }
+.toast.info    .toast-icon { color: var(--blue);   }
+.toast.warn    .toast-icon { color: var(--yellow); }
+.toast-title   { font-size: 13px; font-weight: 600; color: var(--text); }
+.toast-msg     { font-size: 12px; color: var(--text-2); margin-top: 1px; }
+@keyframes slideUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── Result Box ──────────────────────────────────────────── */
+.result-box {
+  display: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; margin-top: 12px;
+  box-shadow: var(--shadow-sm); animation: fadeUp .3s ease both;
+}
+.result-box.show { display: block; }
+.result-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.result-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: var(--text-3); }
+.result-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 12px; padding: 9px 16px; border-bottom: 1px solid var(--border); transition: background .15s;
+}
+.result-row:last-child { border-bottom: none; }
+.result-row:hover { background: var(--surface-2); }
+.result-key { font-size: 12px; color: var(--text-2); white-space: nowrap; flex-shrink: 0; min-width: 120px; max-width: 35%; font-weight: 500; }
+.result-val { font-size: 12.5px; color: var(--text); text-align: right; word-break: break-all; overflow-wrap: anywhere; font-family: var(--font-mono); max-width: 65%; font-weight: 500; }
+.result-val.ok   { color: var(--green);  }
+.result-val.warn { color: var(--yellow); }
+.result-val.bad  { color: var(--red);    }
+
+/* ── Table — FIXED ───────────────────────────────────────── */
+.table-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  padding: 11px 16px; text-align: left;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--text-3); background: var(--surface-2);
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+tbody td {
+  padding: 11px 16px; font-size: 13px; color: var(--text-2);
+  border-bottom: 1px solid var(--border); vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--surface-2); }
+
+/* ── Empty state — FIXED ─────────────────────────────────── */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 60px 24px; text-align: center; gap: 10px;
+}
+.empty-icon {
+  width: 52px; height: 52px; background: var(--surface-2); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: var(--text-3); margin-bottom: 4px;
+}
+.empty-icon svg { width: 24px; height: 24px; }
+.empty-state h3 { font-size: 15px; font-weight: 600; color: var(--text-2); }
+.empty-state p  { font-size: 13px; color: var(--text-3); }
+
+/* ── Divider ─────────────────────────────────────────────── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+/* ── Error Messages ──────────────────────────────────────── */
+.error-msg { display: none; align-items: center; gap: 6px; color: var(--red); font-size: 12.5px; margin-top: 6px; }
+.error-msg.show { display: flex; }
+.error-msg svg  { width: 13px; height: 13px; flex-shrink: 0; }
+
+/* ── Settings ────────────────────────────────────────────── */
+.settings-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); margin-bottom: 18px; overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.settings-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 22px; border-bottom: 1px solid var(--border); gap: 20px;
+}
+.settings-item:last-child { border-bottom: none; }
+.settings-item-label { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.settings-item-desc  { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+/* ── Reports ─────────────────────────────────────────────── */
+.reports-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.report-option {
+  background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius-lg);
+  padding: 20px; cursor: pointer; transition: var(--transition); position: relative;
+}
+.report-option:hover   { border-color: var(--accent); box-shadow: var(--shadow-accent); }
+.report-option.selected{ border-color: var(--accent); background: var(--accent-dim); }
+.report-check {
+  position: absolute; top: 14px; right: 14px; width: 20px; height: 20px;
+  background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.report-option.selected .report-check { background: var(--accent); border-color: var(--accent); }
+.report-option.selected .report-check svg { stroke: #fff; }
+.report-check svg { width: 11px; height: 11px; stroke: transparent; }
+.report-icon { color: var(--accent); margin-bottom: 12px; }
+.report-icon svg { width: 28px; height: 28px; }
+.report-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.report-desc  { font-size: 12px; color: var(--text-3); line-height: 1.5; }
+.report-form {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm);
+}
+
+/* ── Modal ───────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  width: 100%; max-width: 680px; max-height: 80vh; display: flex; flex-direction: column;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; border-bottom: 1px solid var(--border);
+}
+.modal-title { font-size: 15px; font-weight: 600; color: var(--text); }
+.modal-close {
+  width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; cursor: pointer; color: var(--text-3); transition: var(--transition);
+}
+.modal-close:hover { background: var(--surface-2); color: var(--text); }
+.modal-close svg { width: 18px; height: 18px; }
+.modal-body { flex: 1; overflow-y: auto; padding: 20px 22px; }
+
+/* ── Password Strength ───────────────────────────────────── */
+.strength-bar-wrap  { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.strength-bar-track { flex: 1; height: 5px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+.strength-bar-fill  { height: 100%; width: 0%; border-radius: 3px; transition: width .3s, background .3s; }
+.strength-label     { font-size: 11px; font-weight: 600; font-family: var(--font-mono); min-width: 72px; text-align: right; }
+.password-rules     { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); }
+.pw-rule            { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-3); transition: color .2s; }
+.pw-rule svg        { flex-shrink: 0; opacity: .25; transition: opacity .2s, stroke .2s; }
+.pw-rule.pw-passed  { color: var(--green); }
+.pw-rule.pw-passed svg { opacity: 1; stroke: var(--green); }
+.pw-rule.pw-failed  { color: var(--red); }
+.pw-rule.pw-failed svg { opacity: 1; stroke: var(--red); }
+
+.login-register-link { font-size: 13px; color: var(--text-3); margin-top: 16px; text-align: center; }
+.login-register-link a { color: var(--accent); }
+.login-hint { display: none !important; }
+
+/* ── Compact mode ────────────────────────────────────────── */
+body.compact-mode .result-row   { padding: 5px 14px; min-height: 24px; }
+body.compact-mode .history-item { padding: 8px 16px; }
+body.compact-mode .activity-item{ padding: 7px 20px; }
+
+/* ── Tool chip — history table + activity feed ───────────── */
+.tool-chip {
+  display: inline-flex; align-items: center;
+  padding: 3px 10px; border-radius: 20px; font-size: 11px;
+  font-weight: 600; text-transform: uppercase; letter-spacing: .4px;
+  white-space: nowrap;
+  background: var(--accent-dim); color: var(--accent);
+  border: 1px solid var(--accent-dim-2);
+}
+.tool-chip.chip-blue   { background: rgba(59,130,246,.15); color: #60a5fa; border-color: rgba(59,130,246,.25); }
+.tool-chip.chip-green  { background: rgba(34,197,94,.15);  color: #4ade80; border-color: rgba(34,197,94,.25); }
+.tool-chip.chip-cyan   { background: rgba(6,182,212,.15);  color: #22d3ee; border-color: rgba(6,182,212,.25); }
+.tool-chip.chip-purple { background: rgba(168,85,247,.15); color: #c084fc; border-color: rgba(168,85,247,.25); }
+.tool-chip.chip-red    { background: rgba(239,68,68,.15);  color: #f87171; border-color: rgba(239,68,68,.25); }
+.tool-chip.chip-pink   { background: rgba(236,72,153,.15); color: #f472b6; border-color: rgba(236,72,153,.25); }
+.tool-chip.chip-orange { background: rgba(249,115,22,.15); color: #fb923c; border-color: rgba(249,115,22,.25); }
+.tool-chip.chip-default{ background: var(--accent-dim);    color: var(--accent); border-color: var(--accent-dim-2); }
+
+/* ── Demo hint banner on login ───────────────────────────── */
+.demo-hint {
+  display: flex; align-items: center; gap: 7px;
+  margin-top: 14px; padding: 9px 14px;
+  background: var(--accent-dim); border: 1px solid var(--accent-dim-2);
+  border-radius: var(--radius); font-size: 12px; color: var(--text-2);
+}
+.demo-hint svg  { width: 14px; height: 14px; stroke: var(--accent); flex-shrink: 0; }
+.demo-hint code { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); }
+
+/* ── Suggestion chips (Website Intel quick scan) ─────────── */
+.btn-suggestion {
+  padding: 5px 14px; border-radius: 20px; font-size: 12px;
+  font-weight: 500; cursor: pointer; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-2);
+  font-family: var(--font-mono); transition: all .15s ease;
+}
+.btn-suggestion:hover {
+  background: var(--accent-dim); color: var(--accent);
+  border-color: var(--accent-dim-2); transform: translateY(-1px);
+}

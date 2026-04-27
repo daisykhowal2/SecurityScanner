@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Scanner — Intelligence Platform</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- ── Stylesheets (load order matters) ── -->
+  <link rel="stylesheet" href="css/variables.css">   <!-- 1. Design tokens  -->
+  <link rel="stylesheet" href="css/base.css">        <!-- 2. Reset + globals -->
+  <link rel="stylesheet" href="css/components.css">  <!-- 3. UI components   -->
+  <link rel="stylesheet" href="css/layout.css">      <!-- 4. Shell layout    -->
+  <link rel="stylesheet" href="css/pages.css">       <!-- 5. Page styles     -->
+  <link rel="stylesheet" href="css/advanced.css">   <!-- 6. Advanced modules -->
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     LOGIN PAGE
+     ═══════════════════════════════════════════════════════ -->
+<div id="login-page">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+
+  <div class="login-card">
+
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="login-logo-text">
+        Security<br><span>Scanner</span>
+      </div>
+    </div>
+
+    <h1 class="login-title">Welcome back</h1>
+    <p class="login-sub">Sign in to your security dashboard</p>
+
+    <!-- Email field -->
+    <div class="form-group">
+      <label class="form-label" for="login-email">Email / Username</label>
+      <div class="input-wrap">
+        <input
+          class="form-input"
+          id="login-email"
+          type="text"
+          placeholder="admin@secscanner.io"
+          autocomplete="username"
+        >
+      </div>
+      <div class="error-msg" id="err-email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Please enter your email or username
+      </div>
+    </div>
+
+    <!-- Password field -->
+    <div class="form-group">
+      <label class="form-label" for="login-pass">Password</label>
+      <div class="input-wrap">
+        <input
+          class="form-input has-icon"
+          id="login-pass"
+          type="password"
+          placeholder="••••••••"
+          autocomplete="current-password"
+        >
+        <div class="input-icon" id="toggle-pass" title="Show / hide password">
+          <svg id="eye-show" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg id="eye-hide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </div>
+      </div>
+      <div class="error-msg" id="err-pass">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Please enter your password
+      </div>
+      <div class="error-msg" id="err-invalid">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Invalid email or password
+      </div>
+    </div>
+
+    <!-- Options row -->
+    <div class="login-options">
+      <label class="remember-wrap">
+        <input type="checkbox" checked> Remember me
+      </label>
+      <a href="#" class="forgot-link">Forgot password?</a>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn-primary full" id="login-btn">
+      <span id="login-btn-text">Sign In</span>
+      <div class="spinner" id="login-spinner"></div>
+    </button>
+
+    <!-- credentials hint removed -->
+    <div class="demo-hint" id="demo-hint" style="display:none"></div>
+
+    <div class="login-register-link">Don't have an account? <a href="#" onclick="Auth.showRegister();return false;">Create one</a></div>
+
+  </div>
+</div><!-- /#login-page -->
+
+<!-- ═══════════════════════════════════════════════════════
+     REGISTER PAGE
+     ═══════════════════════════════════════════════════════ -->
+<div id="register-page" style="display:none;min-height:100vh;align-items:center;justify-content:center;background:var(--bg);position:relative;overflow:hidden;">
+  <div class="login-bg"></div>
+  <div class="login-grid"></div>
+  <div class="login-card" style="width:440px;position:relative;z-index:1;">
+
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="login-logo-text">Security<br><span>Scanner</span></div>
+    </div>
+
+    <h1 class="login-title">Create account</h1>
+    <p class="login-sub">Fill in your details to get started</p>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-name">Full Name</label>
+      <input class="form-input" id="reg-name" type="text" placeholder="e.g. Daisy Sharma" autocomplete="name">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-email">Email Address</label>
+      <input class="form-input" id="reg-email" type="email" placeholder="you@example.com" autocomplete="email">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-pass">Password</label>
+      <input class="form-input" id="reg-pass" type="password" placeholder="Create a strong password" autocomplete="new-password">
+      <div class="strength-bar-wrap">
+        <div class="strength-bar-track"><div class="strength-bar-fill" id="strength-bar"></div></div>
+        <span class="strength-label" id="strength-label"></span>
+      </div>
+      <div class="password-rules">
+        <div class="pw-rule" id="rule-length"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg> At least 8 characters</div>
+        <div class="pw-rule" id="rule-upper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg> At least 1 uppercase letter (A–Z)</div>
+        <div class="pw-rule" id="rule-lower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg> At least 1 lowercase letter (a–z)</div>
+        <div class="pw-rule" id="rule-number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg> At least 1 number (0–9)</div>
+        <div class="pw-rule" id="rule-special"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg> At least 1 special character (!@#$...)</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reg-confirm">Confirm Password</label>
+      <input class="form-input" id="reg-confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password">
+    </div>
+
+    <button class="btn-primary full" id="reg-btn" onclick="Auth.register()">
+      <span id="reg-btn-text">Create Account</span>
+      <div class="spinner" id="reg-spinner"></div>
+    </button>
+
+    <div class="login-register-link" style="text-align:center;margin-top:16px;">
+      Already have an account? <a href="#" onclick="Auth.showLogin();return false;">Sign in</a>
+    </div>
+
+  </div>
+</div><!-- /#register-page -->
+
+
+
+
+<!-- ═══════════════════════════════════════════════════════
+     APP SHELL
+     ═══════════════════════════════════════════════════════ -->
+<div id="app">
+<div class="shell">
+
+  <!-- ── SIDEBAR ─────────────────────────────────────── -->
+  <nav class="sidebar">
+
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <div class="sidebar-logo-text">Security<br><span>Scanner</span></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+
+      <div class="nav-item active" data-section="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+
+      <div class="nav-item" data-section="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+        Tools
+      </div>
+
+      <div class="nav-item" data-section="website-intel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+        Website Intel
+      </div>
+
+      <div class="nav-item" data-section="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        History
+      </div>
+
+      <div class="nav-item" data-section="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Reports
+      </div>
+
+      <div class="nav-item" data-section="admin" id="nav-admin" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Admin Panel
+        <span id="admin-user-count" style="margin-left:auto;background:var(--accent);color:#fff;font-size:10px;padding:1px 7px;border-radius:10px;">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Account</div>
+
+      <div class="nav-item" data-section="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </div>
+
+      <div class="nav-item logout" onclick="Auth.logout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name">Admin User</div>
+          <div class="user-role">admin@secscanner.io</div>
+        </div>
+      </div>
+    </div>
+
+  </nav><!-- /.sidebar -->
+
+  <!-- ── MAIN CONTENT ────────────────────────────────── -->
+  <main class="main">
+
+  <!-- ── TOPBAR ──────────────────────────────────────── -->
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-breadcrumb">Security Scanner / <span id="topbar-breadcrumb">Overview</span></div>
+    </div>
+    <div class="topbar-right">
+      <div class="btn-icon">
+        <div class="status-dot"></div>
+        All Systems Online
+      </div>
+      <button class="theme-toggle" onclick="ThemeToggle.toggle()" title="Toggle dark/light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <span id="theme-label">Dark</span>
+      </button>
+      <button class="btn-icon" onclick="Navigation.go('history')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        History
+      </button>
+      <button class="btn-icon" onclick="Navigation.go('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </button>
+    </div>
+  </header><!-- /.topbar -->
+
+    <!-- ═══════════════════ DASHBOARD ═════════════════════ -->
+    <section class="section active" id="section-dashboard">
+
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p>Security operations overview — Last updated just now</p>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="overview-grid">
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <span class="badge up">↑ 12%</span>
+          </div>
+          <div class="ov-value" id="ov-activity">0</div>
+          <div class="ov-label">Total Tool Runs</div>
+        </div>
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <span class="badge up">↑ 3</span>
+          </div>
+          <div class="ov-value" id="ov-success">0</div>
+          <div class="ov-label">Successful Scans</div>
+        </div>
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon yellow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <span class="badge stable">→ 5</span>
+          </div>
+          <div class="ov-value">5</div>
+          <div class="ov-label">Active Tools</div>
+        </div>
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <span class="badge down" id="ov-error-badge">0</span>
+          </div>
+          <div class="ov-value" id="ov-errors">0</div>
+          <div class="ov-label">Errors / Warnings</div>
+        </div>
+
+      </div><!-- /.overview-grid -->
+
+      <!-- Mini Charts Row -->
+      <div class="chart-row">
+
+        <div class="mini-chart-card">
+          <div class="mini-chart-label">Scan Activity (Last 7)</div>
+          <div class="bar-chart" id="activity-bar-chart">
+            <div class="bar-chart-bar accent" style="height:20%"></div>
+            <div class="bar-chart-bar accent" style="height:40%"></div>
+            <div class="bar-chart-bar accent" style="height:30%"></div>
+            <div class="bar-chart-bar accent" style="height:70%"></div>
+            <div class="bar-chart-bar accent" style="height:50%"></div>
+            <div class="bar-chart-bar accent" style="height:80%"></div>
+            <div class="bar-chart-bar accent" style="height:100%"></div>
+          </div>
+        </div>
+
+        <div class="mini-chart-card">
+          <div class="mini-chart-label">Tool Usage Breakdown</div>
+          <div class="tool-usage-row" id="tool-usage-chart">
+            <div style="color:var(--text-3);font-size:12px;padding:8px 0">Run tools to see usage stats</div>
+          </div>
+        </div>
+
+
+
+      </div><!-- /.chart-row -->
+
+      <!-- Two-col panels -->
+      <div class="two-col">
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Activity</div>
+              <div class="card-sub">Latest tool executions</div>
+            </div>
+          </div>
+          <div class="card-body" id="activity-feed">
+            <div class="activity-item" data-placeholder>
+              <div class="activity-dot blue"></div>
+              <div>
+                <div class="activity-text">Welcome to <strong>Security Scanner</strong>. Run your first tool to see activity here.</div>
+                <div class="activity-time">Just now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">System Status</div>
+              <div class="card-sub">API & Service Health</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="status-item"><div class="status-indicator online"></div><div class="status-name">WHOIS API</div><div class="status-value text-green mono">Operational</div></div>
+            <div class="status-item"><div class="status-indicator online"></div><div class="status-name">DNS Resolver</div><div class="status-value text-green mono">Operational</div></div>
+            <div class="status-item"><div class="status-indicator online"></div><div class="status-name">IP Geolocation</div><div class="status-value text-green mono">Operational</div></div>
+            <div class="status-item" id="status-ssl-item"><div class="status-indicator online" id="status-ssl-dot"></div><div class="status-name">SSL Inspector</div><div class="status-value text-green mono" id="status-ssl-val">Checking...</div></div>
+            <div class="status-item"><div class="status-indicator online"></div><div class="status-name">Port Scanner</div><div class="status-value text-green mono">Operational</div></div>
+          </div>
+        </div>
+
+      </div><!-- /.two-col -->
+
+      <!-- Quick Launch -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Quick Launch</div>
+        </div>
+        <div class="card-body" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-icon" onclick="Navigation.go('tools')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            WHOIS Lookup
+          </button>
+          <button class="btn-icon" onclick="Navigation.go('tools')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            DNS Recon
+          </button>
+          <button class="btn-icon" onclick="Navigation.go('tools')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            IP Geolocation
+          </button>
+          <button class="btn-icon" onclick="Navigation.go('tools')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            Port Scanner
+          </button>
+          <button class="btn-icon" onclick="Navigation.go('tools')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            SSL Inspector
+          </button>
+        </div>
+      </div>
+
+    </section><!-- /#section-dashboard -->
+
+
+    <!-- ═══════════════════ TOOLS ══════════════════════════ -->
+    <section class="section" id="section-tools">
+
+      <div class="page-header">
+        <h1>Security Tools</h1>
+        <p>Reconnaissance, scanning, and intelligence gathering</p>
+      </div>
+
+      <!-- Controls row -->
+      <div class="tools-header-row">
+
+        <div class="filter-tabs">
+          <div class="filter-tab active" data-filter="all">All</div>
+          <div class="filter-tab" data-filter="recon">Recon</div>
+          <div class="filter-tab" data-filter="scan">Scan</div>
+          <div class="filter-tab" data-filter="osint">OSINT</div>
+        </div>
+      </div>
+
+      <!-- Tool cards grid -->
+      <div class="tools-grid">
+
+        <!-- WHOIS -->
+        <div class="tool-card" data-category="recon">
+          <div class="tool-card-header">
+            <div class="tool-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            </div>
+            <div class="tool-meta">
+              <div class="tool-name">WHOIS Lookup</div>
+              <div class="tool-desc">Query domain registration, registrar info, owner details, and expiry dates.</div>
+            </div>
+          </div>
+          <div class="tool-card-body">
+            <div class="tool-input-row">
+              <input class="tool-input" id="whois-input" placeholder="e.g. google.com" type="text">
+              <button class="btn-run" id="whois-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="whois-btn-text">Run</span>
+                <div class="spinner" id="whois-spinner"></div>
+              </button>
+            </div>
+            <div class="result-box" id="whois-result">
+              <div class="result-header">
+                <span class="result-label">Result</span>
+                <button class="btn-copy" onclick="Tools.copyResult('whois')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <div class="result-content" id="whois-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DNS RECON -->
+        <div class="tool-card" data-category="recon">
+          <div class="tool-card-header">
+            <div class="tool-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="tool-meta">
+              <div class="tool-name">DNS Reconnaissance</div>
+              <div class="tool-desc">Enumerate DNS records — A, MX, NS, TXT, CNAME for any domain.</div>
+            </div>
+          </div>
+          <div class="tool-card-body">
+            <div class="tool-input-row">
+              <input class="tool-input" id="dns-input" placeholder="e.g. example.com" type="text">
+              <button class="btn-run" id="dns-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="dns-btn-text">Run</span>
+                <div class="spinner" id="dns-spinner"></div>
+              </button>
+            </div>
+            <div class="result-box" id="dns-result">
+              <div class="result-header">
+                <span class="result-label">Result</span>
+                <button class="btn-copy" onclick="Tools.copyResult('dns')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <div class="result-content" id="dns-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IP GEOLOCATION -->
+        <div class="tool-card" data-category="osint">
+          <div class="tool-card-header">
+            <div class="tool-icon yellow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="tool-meta">
+              <div class="tool-name">IP Geolocation</div>
+              <div class="tool-desc">Locate an IP address — country, city, ISP, ASN, coordinates, timezone.</div>
+            </div>
+          </div>
+          <div class="tool-card-body">
+            <div class="tool-input-row">
+              <input class="tool-input" id="ipgeo-input" placeholder="e.g. 8.8.8.8 or 1.1.1.1" type="text">
+              <button class="btn-run" id="ipgeo-btn" onclick="IPGeoUI.run()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="ipgeo-btn-text">Run</span>
+                <div class="spinner" id="ipgeo-spinner"></div>
+              </button>
+            </div>
+            <div class="ipgeo-status-line" id="ipgeo-status"></div>
+            <div class="result-box" id="ipgeo-result">
+              <div class="result-header">
+                <span class="result-label">Result — Multi-Source Validated</span>
+              </div>
+              <div class="result-content" id="ipgeo-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORT SCANNER -->
+        <div class="tool-card" data-category="scan">
+          <div class="tool-card-header">
+            <div class="tool-icon red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div class="tool-meta">
+              <div class="tool-name">Port Scanner</div>
+              <div class="tool-desc">Check common open ports — HTTP, HTTPS, SSH, FTP, SMTP, RDP and more.</div>
+            </div>
+          </div>
+          <div class="tool-card-body">
+            <div class="tool-input-row">
+              <input class="tool-input" id="port-input" placeholder="e.g. 8.8.8.8 or google.com" type="text">
+              <button class="btn-run" id="port-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="port-btn-text">Run</span>
+                <div class="spinner" id="port-spinner"></div>
+              </button>
+            </div>
+            <div class="result-box" id="port-result">
+              <div class="result-header">
+                <span class="result-label">Result</span>
+                <button class="btn-copy" onclick="Tools.copyResult('port')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <div class="result-content" id="port-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SSL INSPECTOR -->
+        <div class="tool-card" data-category="scan">
+          <div class="tool-card-header">
+            <div class="tool-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <div class="tool-meta">
+              <div class="tool-name">SSL Certificate Inspector</div>
+              <div class="tool-desc">Analyze SSL/TLS certificates — validity, issuer, cipher suites, expiry.</div>
+            </div>
+          </div>
+          <div class="tool-card-body">
+            <div class="tool-input-row">
+              <input class="tool-input" id="ssl-input" placeholder="e.g. github.com" type="text">
+              <button class="btn-run" id="ssl-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span id="ssl-btn-text">Run</span>
+                <div class="spinner" id="ssl-spinner"></div>
+              </button>
+            </div>
+            <div class="result-box" id="ssl-result">
+              <div class="result-header">
+                <span class="result-label">Result</span>
+                <button class="btn-copy" onclick="Tools.copyResult('ssl')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                  Copy
+                </button>
+              </div>
+              <div class="result-content" id="ssl-content"></div>
+            </div>
+          </div>
+        </div>
+
+
+            </div><!-- /.tools-grid -->
+
+    </section><!-- /#section-tools -->
+
+
+    <!-- ═══════════════════ WEBSITE INTELLIGENCE ════════════ -->
+    <section class="section" id="section-website-intel">
+
+      <div class="page-header">
+        <h1>Website Intelligence</h1>
+        <p>Unified domain analysis — WHOIS, DNS, SSL, and threat assessment in one view</p>
+      </div>
+
+      <div class="wi-input-row">
+        <input class="tool-input" id="wi-input" placeholder="e.g. github.com, openai.com" type="text" style="max-width:480px">
+        <button class="btn-run" id="wi-btn" onclick="WIPage.run()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span id="wi-btn-text">Analyze Domain</span>
+          <div class="spinner" id="wi-spinner"></div>
+        </button>
+        <div class="wi-status" id="wi-status"></div>
+      </div>
+
+      <div id="wi-output">
+        <div class="wi-placeholder">
+          <div class="wi-placeholder-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="24" height="24">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+            </svg>
+          </div>
+          <h3>Enter a domain to begin</h3>
+          <p>Get a complete security profile — WHOIS, DNS records, SSL/TLS certificate, and automated risk score in one view.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+            <button class="btn-suggestion" onclick="document.getElementById('wi-input').value='google.com';WIPage.run()">google.com</button>
+            <button class="btn-suggestion" onclick="document.getElementById('wi-input').value='github.com';WIPage.run()">github.com</button>
+            <button class="btn-suggestion" onclick="document.getElementById('wi-input').value='nasa.gov';WIPage.run()">nasa.gov</button>
+            <button class="btn-suggestion" onclick="document.getElementById('wi-input').value='wikipedia.org';WIPage.run()">wikipedia.org</button>
+            <button class="btn-suggestion" onclick="document.getElementById('wi-input').value='amazon.com';WIPage.run()">amazon.com</button>
+            <button class="btn-suggestion" onclick="document.getElementById('wi-input').value='bbc.co.uk';WIPage.run()">bbc.co.uk</button>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /#section-website-intel -->
+
+
+    <!-- ═══════════════════ HISTORY ════════════════════════ -->
+    <section class="section" id="section-history">
+
+      <div class="page-header">
+        <h1>Tool History</h1>
+        <p>Complete log of all tool executions and results</p>
+      </div>
+
+      <div class="history-controls">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="history-search" placeholder="Search history…">
+        </div>
+        <select class="select-input" id="history-filter">
+          <option value="all">All Tools</option>
+          <option value="whois">WHOIS</option>
+          <option value="dns">DNS Recon</option>
+          <option value="ipgeo">IP Geolocation</option>
+          <option value="port">Port Scanner</option>
+          <option value="ssl">SSL Inspector</option>
+          <option value="website-intel">Website Intelligence</option>
+        </select>
+        <button class="btn-ghost danger" id="clear-history-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          Clear All
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <div class="empty-state" id="history-empty">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>No history yet</h3>
+          <p>Run a tool to start building your activity log</p>
+        </div>
+        <table id="history-table" style="display:none">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Input</th>
+              <th>Result Summary</th>
+              <th>Date / Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+
+    </section><!-- /#section-history -->
+
+
+    <!-- ═══════════════════ REPORTS ════════════════════════ -->
+    <section class="section" id="section-reports">
+
+      <div class="page-header">
+        <h1>Reports</h1>
+        <p>Generate professional security reports in PDF, JSON, or plain text</p>
+      </div>
+
+      <!-- Report type picker -->
+      <div class="reports-grid">
+        <div class="report-option selected" id="ropt-full" onclick="Reports.selectType('full')">
+          <div class="report-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="report-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <div class="report-title">Full Activity Report</div>
+          <div class="report-desc">Complete log with all tool runs, inputs, results, findings, and risk assessment.</div>
+        </div>
+        <div class="report-option" id="ropt-summary" onclick="Reports.selectType('summary')">
+          <div class="report-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="report-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="report-title">Summary Report</div>
+          <div class="report-desc">Condensed overview with risk score, statistics, and key findings only.</div>
+        </div>
+      </div>
+
+      <!-- Report form -->
+      <div class="report-form">
+        <div style="margin-bottom:20px;">
+          <div class="card-title" style="margin-bottom:6px;">Report Configuration</div>
+          <div class="card-sub">Customize the report content and output format</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Report Title</label>
+            <input class="form-input" id="rep-title" value="Security Scanner Report" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Author / Analyst</label>
+            <input class="form-input" id="rep-author" value="Admin User" type="text">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date Range</label>
+            <select class="form-input select-input" style="width:100%">
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option selected>All time</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Output Format</label>
+            <select class="form-input select-input" id="rep-format" style="width:100%">
+              <option value="txt">Plain Text (.txt)</option>
+              <option value="pdf">PDF Document (.pdf)</option>
+              <option value="json">JSON Export (.json)</option>
+            </select>
+          </div>
+        </div>
+        <hr class="divider">
+        <button class="btn-download" id="download-report-btn" onclick="Reports.download()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Generate &amp; Download Report
+        </button>
+      </div>
+
+    </section><!-- /#section-reports -->
+
+
+    <!-- ═══════════════════ SETTINGS ═══════════════════════ -->
+    <section class="section" id="section-settings">
+
+      <div class="page-header">
+        <h1>Settings</h1>
+        <p>Platform control centre — all settings are saved automatically</p>
+      </div>
+
+      <div style="max-width:720px;">
+
+        <!-- Profile -->
+        <div class="settings-section">
+          <div class="card-header"><div class="card-title">Profile</div></div>
+          <div style="padding:20px 22px;">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input class="form-input" id="inp-profile-name" value="Admin User" type="text">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input class="form-input" id="inp-profile-email" value="admin@secscanner.io" type="email">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="settings-section">
+          <div class="card-header"><div class="card-title">Preferences</div></div>
+          <div class="settings-item">
+            <div><div class="settings-item-label">Auto-save History</div><div class="settings-item-desc">Automatically log all tool executions to history</div></div>
+            <div class="toggle on" id="tog-autosave" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div><div class="settings-item-label">Toast Notifications</div><div class="settings-item-desc">Show success and error notifications</div></div>
+            <div class="toggle on" id="tog-toast" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div><div class="settings-item-label">Compact Table View</div><div class="settings-item-desc">Use dense rows in history and result tables</div></div>
+            <div class="toggle" id="tog-compact" onclick="this.classList.toggle('on')"></div>
+          </div>
+          <div class="settings-item">
+            <div><div class="settings-item-label">Show Raw JSON</div><div class="settings-item-desc">Show raw JSON output panel in tool results</div></div>
+            <div class="toggle" id="tog-rawjson" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+
+        <!-- Scan Settings -->
+        <div class="settings-section">
+          <div class="card-header"><div class="card-title">Scan Settings</div></div>
+          <div style="padding:16px 22px;display:flex;flex-direction:column;gap:14px;">
+            <div class="settings-item" style="border:none;padding:0;">
+              <div><div class="settings-item-label">Deep Scan Mode</div><div class="settings-item-desc">Enable advanced checks and extended analysis</div></div>
+              <div class="toggle" id="tog-deepscan" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="form-row" style="margin:0;">
+              <div class="form-group">
+                <label class="form-label">Risk Sensitivity</label>
+                <select class="form-input select-input" id="sel-risk" style="width:100%">
+                  <option value="low">Low — Relaxed scoring</option>
+                  <option value="medium" selected>Medium — Balanced</option>
+                  <option value="high">High — Strict scoring</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Scan Timeout</label>
+                <select class="form-input select-input" id="sel-timeout" style="width:100%">
+                  <option value="5">5 seconds</option>
+                  <option value="10" selected>10 seconds</option>
+                  <option value="30">30 seconds</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export Settings -->
+        <div class="settings-section">
+          <div class="card-header"><div class="card-title">Export Settings</div></div>
+          <div style="padding:16px 22px;">
+            <div class="form-row" style="margin:0;">
+              <div class="form-group">
+                <label class="form-label">Default Report Format</label>
+                <select class="form-input select-input" id="sel-format" style="width:100%">
+                  <option value="txt" selected>Plain Text (.txt)</option>
+                  <option value="pdf">PDF Document (.pdf)</option>
+                  <option value="json">JSON Export (.json)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Default DNS Resolver</label>
+                <select class="form-input select-input" id="sel-dns" style="width:100%">
+                  <option value="google" selected>Google (8.8.8.8)</option>
+                  <option value="cloudflare">Cloudflare (1.1.1.1)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- API Configuration -->
+        <div class="settings-section">
+          <div class="card-header"><div class="card-title">API Configuration</div></div>
+          <div style="padding:20px 22px;">
+            <div class="form-group">
+              <label class="form-label">Backend API URL</label>
+              <input class="form-input" id="inp-api-url" value="" type="text" placeholder="Leave empty — auto-detected">
+            </div>
+            <div class="form-group">
+              <label class="form-label">API Key (optional)</label>
+              <div class="input-wrap">
+                <input class="form-input has-icon" id="inp-api-key" placeholder="Enter API key if required" type="password">
+                <div class="input-icon" id="toggle-api-key" onclick="(() => { const i=document.getElementById('inp-api-key'); i.type=i.type==='password'?'text':'password'; })()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Status -->
+        <div class="settings-section">
+          <div class="card-header">
+            <div class="card-title">System Status</div>
+            <button class="btn-sm" onclick="Settings.checkStatus()" style="font-size:11px;padding:4px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;color:var(--text-2);cursor:pointer;">Refresh</button>
+          </div>
+          <div id="system-status-list" style="padding:12px 22px;display:flex;flex-direction:column;gap:8px;">
+            <div style="color:var(--text-3);font-size:12px;padding:8px 0;">Click Refresh to check system status</div>
+          </div>
+        </div>
+
+        <button class="btn-download" id="save-settings-btn" onclick="Settings.saveFromForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save All Settings
+        </button>
+
+      </div>
+    </section><!-- /#section-settings -->
+
+
+    <section class="section" id="section-admin">
+
+      <div class="page-header">
+        <h1>Admin Panel</h1>
+        <p>Manage all registered users — view login info, roles &amp; activity</p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="overview-grid" style="margin-bottom:24px;">
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+          </div>
+          <div class="ov-value" id="admin-stat-total">—</div>
+          <div class="ov-label">Total Users</div>
+        </div>
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </div>
+          <div class="ov-value" id="admin-stat-active">—</div>
+          <div class="ov-label">Active (logged in)</div>
+        </div>
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon yellow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+          </div>
+          <div class="ov-value" id="admin-stat-admins">—</div>
+          <div class="ov-label">Admin Accounts</div>
+        </div>
+
+        <div class="overview-card">
+          <div class="ov-card-top">
+            <div class="ov-icon" style="background:var(--purple-dim);color:var(--purple);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+          </div>
+          <div class="ov-value" id="admin-stat-today">—</div>
+          <div class="ov-label">Registered Today</div>
+        </div>
+
+      </div>
+
+      <!-- Toolbar -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="input-wrap" style="width:260px;">
+            <input class="form-input has-icon" id="admin-search" type="text" placeholder="Search by name or email…" oninput="AdminPanel.search(this.value)">
+            <div class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+          </div>
+          <select class="form-input select-input" id="admin-role-filter" onchange="AdminPanel.filterRole(this.value)" style="width:140px;">
+            <option value="all">All Roles</option>
+            <option value="admin">Admin only</option>
+            <option value="user">Users only</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="AdminPanel.load()" style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-2);cursor:pointer;font-size:13px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+            Refresh
+          </button>
+          <button onclick="AdminPanel.exportCSV()" style="display:flex;align-items:center;gap:6px;padding:8px 16px;background:var(--green);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;font-size:13px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div style="overflow-x:auto;">
+          <table id="admin-users-table" style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:var(--surface-2);border-bottom:1px solid var(--border);">
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;" onclick="AdminPanel.sort('id')"># ID ↕</th>
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;" onclick="AdminPanel.sort('name')">Name ↕</th>
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;" onclick="AdminPanel.sort('email')">Email ↕</th>
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;">Role</th>
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;" onclick="AdminPanel.sort('created_at')">Registered ↕</th>
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;" onclick="AdminPanel.sort('last_login')">Last Login ↕</th>
+                <th style="padding:12px 16px;text-align:left;font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-users-body">
+              <tr><td colspan="7" style="padding:40px;text-align:center;color:var(--text-3);">Loading users…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="admin-table-footer" style="padding:12px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-3);display:flex;justify-content:space-between;align-items:center;">
+          <span id="admin-count-label">Loading…</span>
+          <span id="admin-last-refresh"></span>
+        </div>
+      </div>
+
+      <!-- Delete Confirm Modal -->
+      <div id="admin-delete-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;">
+        <div style="background:var(--surface);border-radius:var(--radius-lg);padding:28px;max-width:380px;width:90%;box-shadow:var(--shadow);">
+          <h3 style="margin:0 0 8px;color:var(--text);">Delete User?</h3>
+          <p style="margin:0 0 20px;color:var(--text-3);font-size:14px;">This will permanently delete <strong id="admin-delete-name"></strong> from the database. This cannot be undone.</p>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button onclick="document.getElementById(&apos;admin-delete-modal&apos;).style.display=&apos;none&apos;" style="padding:8px 18px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;color:var(--text-2);">Cancel</button>
+            <button id="admin-delete-confirm" style="padding:8px 18px;background:var(--red);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;">Yes, Delete</button>
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /#section-admin -->
+
+  </main><!-- /.main -->
+
+</div><!-- /.shell -->
+</div><!-- /#app -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     DETAIL MODAL
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Tool Result Details</div>
+      <div class="modal-close" id="modal-close-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     TOAST CONTAINER
+     ═══════════════════════════════════════════════════════ -->
+<div class="toast-container" id="toast-container"></div>
+
+
+<!-- ── Scripts (load order matters) ── -->
+<script src="js/state.js"></script>       <!-- 1. State (no deps)      -->
+<script src="js/toast.js"></script>       <!-- 2. Toast (no deps)      -->
+<script src="js/auth.js"></script>        <!-- 3. Auth  (needs State)  -->
+<script src="js/navigation.js"></script>  <!-- 4. Nav   (needs State)  -->
+<script src="js/tools.js"></script>       <!-- 5. Tools (needs State)  -->
+<script src="js/history.js"></script>     <!-- 6. History (needs State)-->
+<script src="js/dashboard.js"></script>   <!-- 7. Dashboard            -->
+<script src="js/reports.js"></script>     <!-- 8. Reports (needs State)-->
+<script src="js/settings.js"></script>
+<script src="js/advanced-pages.js"></script> <!-- 9. Advanced page controllers -->
+<script src="js/admin.js"></script>       <!-- 9b. Admin Panel           -->
+<script src="js/app.js"></script>         <!-- 10. App entry point (last)-->
+
+
+<script>
+const ThemeToggle = (() => {
+  function apply(dark) {
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    const label = document.getElementById('theme-label');
+    if (label) label.textContent = dark ? 'Light' : 'Dark';
+    localStorage.setItem('cyberintel_theme', dark ? 'dark' : 'light');
+  }
+  return {
+    init() {
+      const saved = localStorage.getItem('cyberintel_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      apply(saved ? saved === 'dark' : prefersDark);
+    },
+    toggle() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      apply(!isDark);
+    },
+  };
+})();
+ThemeToggle.init();
+</script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     Firebase — Scan History Storage
+     SETUP: Replace the firebaseConfig values below with yours
+     from console.firebase.google.com → Project Settings → Web App
+     ═══════════════════════════════════════════════════════════ -->
+<script type="module">
+  import { initializeApp }                                    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, addDoc }                 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getAuth }                                          from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  // ══════════════════════════════════════════════════════════
+  // PASTE YOUR FIREBASE CONFIG HERE
+  // Get it from: console.firebase.google.com
+  //   → Your project → Project Settings → Your apps → Web app → Config
+  // ══════════════════════════════════════════════════════════
+  const firebaseConfig = {
+    apiKey:            "YOUR_API_KEY",
+    authDomain:        "cyberintel.firebaseapp.com",
+    projectId:         "cyberintel",
+    storageBucket:     "cyberintel.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId:             "YOUR_APP_ID",
+  };
+  // ══════════════════════════════════════════════════════════
+
+  // Only init if the user has filled in their config
+  const isConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+
+  if (isConfigured) {
+    try {
+      const app  = initializeApp(firebaseConfig);
+      const db   = getFirestore(app);
+      const auth = getAuth(app);
+
+      // Expose to other modules
+      window._firebaseApp  = app;
+      window._firebaseDB   = db;
+      window._firebaseAuth = auth;   // used by auth.js for real login
+
+      // Called by state.js after every scan
+      window._addScan = async (entry) => {
+        await addDoc(collection(db, "scans"), {
+          ...entry,
+          savedAt: new Date().toISOString(),
+        });
+      };
+
+      console.log("[Firebase] ✓ Connected — Auth + Firestore active.");
+
+      // Hide demo hint since real auth is active
+      const hint = document.getElementById('demo-hint');
+      if (hint) hint.style.display = 'none';
+
+      // Watch session — auto-login if user has an active Firebase session
+      if (typeof window._watchAuthState === 'function') {
+        window._watchAuthState(auth);
+      }
+    } catch (err) {
+      console.warn("[Firebase] Init failed:", err.message);
+    }
+  } else {
+    console.info("[Firebase] Not configured — running in demo mode. Fill in firebaseConfig to enable.");
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+/* ============================================================
+   variables.css — Light SaaS Theme
+   Clean, soft, minimal — as specified in project requirements
+   ============================================================ */
+
+:root {
+
+  /* ── Background & Surfaces ── */
+  --bg:             #f8fafc;
+  --surface:        #ffffff;
+  --surface-2:      #f1f5f9;
+  --surface-3:      #e2e8f0;
+
+  /* ── Borders ── */
+  --border:         #e2e8f0;
+  --border-2:       #cbd5e1;
+
+  /* ── Primary Accent (pink — limited use) ── */
+  --accent:         #ec4899;
+  --accent-hover:   #db2777;
+  --accent-2:       #be185d;
+  --accent-dim:     rgba(236, 72, 153, 0.08);
+  --accent-dim-2:   rgba(236, 72, 153, 0.15);
+
+  /* ── Secondary Accent (blue) ── */
+  --blue:           #3b82f6;
+  --blue-dim:       rgba(59, 130, 246, 0.10);
+
+  /* ── Semantic Colors ── */
+  --green:          #10b981;
+  --green-dim:      rgba(16, 185, 129, 0.10);
+  --green-border:   rgba(16, 185, 129, 0.25);
+
+  --red:            #ef4444;
+  --red-dim:        rgba(239,  68,  68, 0.10);
+  --red-border:     rgba(239,  68,  68, 0.25);
+
+  --yellow:         #f59e0b;
+  --yellow-dim:     rgba(245, 158,  11, 0.10);
+  --yellow-border:  rgba(245, 158,  11, 0.25);
+
+  --purple:         #6366f1;
+  --purple-dim:     rgba(99, 102, 241, 0.10);
+  --purple-border:  rgba(99, 102, 241, 0.25);
+
+  /* ── Typography ── */
+  --text:           #1e293b;
+  --text-2:         #334155;
+  --text-3:         #64748b;
+
+  /* ── Fonts ── */
+  --font-mono:      'IBM Plex Mono', monospace;
+  --font-sans:      'Inter', 'DM Sans', sans-serif;
+
+  /* ── Border Radius ── */
+  --radius-sm:      6px;
+  --radius:         10px;
+  --radius-lg:      16px;
+
+  /* ── Shadows (soft, light) ── */
+  --shadow:         0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-sm:      0 2px  8px rgba(0, 0, 0, 0.05);
+  --shadow-accent:  0 4px 16px rgba(236, 72, 153, 0.20);
+
+  /* ── Transitions ── */
+  --transition:     all 0.20s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Layout ── */
+  --sidebar-width:  240px;
+  --topbar-height:  60px;
+}
+
+/* ============================================================
+   Dark Mode Theme
+   Applied when <html data-theme="dark">
+   ============================================================ */
+[data-theme="dark"] {
+  --bg:             #0d0f14;
+  --surface:        #141720;
+  --surface-2:      #1a1e2a;
+  --surface-3:      #1f2432;
+  --border:         #252b3b;
+  --border-2:       #2e3650;
+  --text:           #e8ecf4;
+  --text-2:         #b0baca;
+  --text-3:         #818898;
+  --shadow:         0 4px 16px rgba(0,0,0,0.40);
+  --shadow-sm:      0 2px  8px rgba(0,0,0,0.30);
+  /* accent stays pink, semantic colors stay same */
+}
