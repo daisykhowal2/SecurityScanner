@@ -97,7 +97,11 @@ def init_db():
     finally:
         conn.close()
 
-init_db()
+# ── Safe init: if two workers race on first deploy, ignore the duplicate error ──
+try:
+    init_db()
+except Exception as _init_err:
+    print(f'[init_db] Warning (safe to ignore on redeploy): {_init_err}')
 
 @app.route('/')
 def index():
@@ -333,6 +337,4 @@ def ssl_check():
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT',5000))
-    print(f'\n🚀  Running → http://localhost:{port}')
-    print(f'📊  Admin  → http://localhost:{port}/api/admin/users?admin_key={ADMIN_KEY}\n')
     app.run(host='0.0.0.0', port=port, debug=False)
