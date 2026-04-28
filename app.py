@@ -59,6 +59,15 @@ def init_db():
                 email TEXT NOT NULL UNIQUE, password TEXT NOT NULL,
                 role TEXT NOT NULL DEFAULT 'user',
                 created_at TEXT NOT NULL, last_login TEXT)''')
+            execute(conn, '''CREATE TABLE IF NOT EXISTS scan_history (
+                id SERIAL PRIMARY KEY,
+                user_email TEXT NOT NULL,
+                tool TEXT NOT NULL,
+                tool_name TEXT NOT NULL,
+                input TEXT NOT NULL,
+                summary TEXT NOT NULL,
+                result_json TEXT NOT NULL,
+                timestamp TEXT NOT NULL)''')
             row = fetchone(conn, 'SELECT COUNT(*) as count FROM users')
             count = row['count']
         else:
@@ -67,6 +76,15 @@ def init_db():
                 email TEXT NOT NULL UNIQUE, password TEXT NOT NULL,
                 role TEXT NOT NULL DEFAULT 'user',
                 created_at TEXT NOT NULL, last_login TEXT)''')
+            execute(conn, '''CREATE TABLE IF NOT EXISTS scan_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_email TEXT NOT NULL,
+                tool TEXT NOT NULL,
+                tool_name TEXT NOT NULL,
+                input TEXT NOT NULL,
+                summary TEXT NOT NULL,
+                result_json TEXT NOT NULL,
+                timestamp TEXT NOT NULL)''')
             row = fetchone(conn, 'SELECT COUNT(*) as count FROM users')
             count = row['count']
 
@@ -76,12 +94,6 @@ def init_db():
                 f'INSERT INTO users (name,email,password,role,created_at) VALUES ({p},{p},{p},{p},{p})',
                 ('Admin User', 'admin@secscanner.io', _hash(ADMIN_PASSWORD), 'admin', now))
             print('Admin account created: admin@secscanner.io')
-        else:
-            # Always sync admin password & role from env variable on every redeploy
-            execute(conn,
-                f"UPDATE users SET password={p}, role='admin' WHERE email={p}",
-                (_hash(ADMIN_PASSWORD), 'admin@secscanner.io'))
-            print(f'[init_db] Admin password synced from ADMIN_PASSWORD env variable')
     finally:
         conn.close()
 
@@ -194,6 +206,92 @@ def admin_key_ep():
         if not user or user['password'] != _hash(pwd) or user['role'] != 'admin':
             return jsonify({'status':'error'}), 403
         return jsonify({'status':'success','key':ADMIN_KEY})
+    finally:
+        conn.close()
+
+import json as _json
+
+@app.route('/api/history', methods=['GET'])
+def get_history():
+    email = request.args.get('email', '').strip().lower()
+    if not email:
+        return jsonify({'status': 'error', 'message': 'Email required'}), 400
+    conn = get_db()
+    try:
+        p = _p()
+        rows = fetchall(conn,
+            f'SELECT * FROM scan_history WHERE user_email={p} ORDER BY id DESC LIMIT 200',
+            (email,))
+        for r in rows:
+            try:
+                r['result'] = _json.loads(r['result_json'])
+            except Exception:
+                r['result'] = {'summary': r.get('summary', ''), 'rows': []}
+        return jsonify({'status': 'success', 'history': rows})
+    finally:
+        conn.close()
+
+@app.route('/api/history', methods=['POST'])
+def save_history():
+    data = request.get_json(silent=True) or {}
+    email = (data.get('email') or '').strip().lower()
+    tool = data.get('tool', '')
+    tool_name = data.get('toolName', '')
+    inp = data.get('input', '')
+    summary = data.get('summary', '')
+    result_json = _json.dumps(data.get('result', {}))
+    timestamp = data.get('timestamp', datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S'))
+    if not email or not tool or not inp:
+        return jsonify({'status': 'error', 'message': 'Missing fields'}), 400
+    conn = get_db()
+    try:
+        p = _p()
+        if USE_PG:
+            cur = conn.cursor()
+            cur.execute(
+                f'INSERT INTO scan_history (user_email,tool,tool_name,input,summary,result_json,timestamp) VALUES ({p},{p},{p},{p},{p},{p},{p}) RETURNING id',
+                (email, tool, tool_name, inp, summary, result_json, timestamp))
+            new_id = cur.fetchone()['id']
+            conn.commit()
+        else:
+            cur = conn.cursor()
+            cur.execute(
+                f'INSERT INTO scan_history (user_email,tool,tool_name,input,summary,result_json,timestamp) VALUES ({p},{p},{p},{p},{p},{p},{p})',
+                (email, tool, tool_name, inp, summary, result_json, timestamp))
+            new_id = cur.lastrowid
+            conn.commit()
+        return jsonify({'status': 'success', 'id': new_id}), 201
+    except Exception as e:
+        return jsonify({'status': 'error', 'message': str(e)}), 500
+    finally:
+        conn.close()
+
+@app.route('/api/history/<int:hid>', methods=['DELETE'])
+def delete_history(hid):
+    email = request.args.get('email', '').strip().lower()
+    if not email:
+        return jsonify({'status': 'error', 'message': 'Email required'}), 400
+    conn = get_db()
+    try:
+        p = _p()
+        row = fetchone(conn, f'SELECT id FROM scan_history WHERE id={p} AND user_email={p}', (hid, email))
+        if not row:
+            return jsonify({'status': 'error', 'message': 'Not found'}), 404
+        execute(conn, f'DELETE FROM scan_history WHERE id={p}', (hid,))
+        return jsonify({'status': 'success'})
+    finally:
+        conn.close()
+
+@app.route('/api/history/clear', methods=['DELETE'])
+def clear_history():
+    email = request.args.get('email', '').strip().lower()
+    if not email:
+        return jsonify({'status': 'error', 'message': 'Email required'}), 400
+    conn = get_db()
+    try:
+        p = _p()
+        execute(conn, f'DELETE FROM scan_history WHERE user_email={p}', (email,))
+        return jsonify({'status': 'success'})
     finally:
         conn.close()
 
